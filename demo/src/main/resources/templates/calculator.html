@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Máy Tính Spring MVC</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; }
+        .box { border: 1px solid #ccc; padding: 20px; width: 300px; border-radius: 5px; }
+        input, select, button { width: 100%; margin-bottom: 10px; padding: 8px; }
+        .result { color: green; font-weight: bold; font-size: 18px; margin-top: 10px; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2 style="text-align: center;">Máy Tính Đơn Giản</h2>
+
+    <form action="/calculator" method="post">
+        <label>Số thứ nhất:</label>
+        <input type="number" name="soA" th:value="${soA}" step="any" required>
+
+        <label>Phép tính:</label>
+        <select name="phepTinh">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+
+        <label>Số thứ hai:</label>
+        <input type="number" name="soB" th:value="${soB}" step="any" required>
+
+        <button type="submit">Tính Toán</button>
+    </form>
+
+    <div th:if="${msg != '' and msg != null}" class="error">
+        <span th:text="${msg}"></span>
+    </div>
+
+    <div th:if="${msg == null or msg == ''}" class="result">
+        <span th:if="${kq != null}">Kết quả: <span th:text="${kq}"></span></span>
+    </div>
+</div>
+
+</body>
+</html>
